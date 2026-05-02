@@ -6,7 +6,7 @@ Each VM type lives in its own subdirectory and is managed as a separate Terrafor
 
 ## VM Types
 
-- [`ubuntu24_srv`](ubuntu24_srv): Ubuntu Server 24 VM with 6 CPUs, 4-16 GB dynamic memory, a 100 GB disk, and an attached installer ISO.
+- [`ubuntu24_srv`](ubuntu24_srv): Ubuntu Server 24 VM with configurable CPU, memory, disk size, and an attached installer ISO.
 
 ## Basic Workflow
 

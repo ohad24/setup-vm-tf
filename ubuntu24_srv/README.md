@@ -12,6 +12,8 @@ Terraform config for creating a new Ubuntu Server VM on local Hyper-V.
 - DVD drive attached to an Ubuntu installer ISO
 - Secure Boot disabled for broad Ubuntu ISO compatibility
 
+The CPU count, disk size, dynamic memory setting, and memory limits are configurable in `terraform.tfvars`.
+
 ## Prerequisites
 
 - Terraform installed
@@ -33,6 +35,17 @@ Edit `terraform.tfvars` and set at least:
 ```hcl
 vm_name  = "ubuntu24_srv_tf"
 iso_path = "D:\\ISO\\ubuntu-24.04-live-server-amd64.iso"
+```
+
+Common sizing variables:
+
+```hcl
+processor_count        = 6
+disk_size_gb           = 100
+dynamic_memory_enabled = true
+memory_startup_gb      = 16
+memory_minimum_gb      = 4
+memory_maximum_gb      = 16
 ```
 
 Then run:

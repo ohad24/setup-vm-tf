@@ -48,7 +48,7 @@ resource "hyperv_machine_instance" "vm" {
   memory_maximum_bytes                    = var.memory_maximum_gb * 1024 * 1024 * 1024
   memory_minimum_bytes                    = var.memory_minimum_gb * 1024 * 1024 * 1024
   memory_startup_bytes                    = var.memory_startup_gb * 1024 * 1024 * 1024
-  dynamic_memory                          = true
+  dynamic_memory                          = var.dynamic_memory_enabled
   processor_count                         = var.processor_count
   smart_paging_file_path                  = local.vm_directory
   snapshot_file_location                  = local.vm_directory

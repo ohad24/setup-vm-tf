@@ -50,18 +50,39 @@ variable "memory_startup_gb" {
   description = "Startup memory in GB."
   type        = number
   default     = 16
+
+  validation {
+    condition     = var.memory_startup_gb > 0
+    error_message = "memory_startup_gb must be greater than zero."
+  }
 }
 
 variable "memory_minimum_gb" {
   description = "Minimum dynamic memory in GB."
   type        = number
   default     = 4
+
+  validation {
+    condition     = var.memory_minimum_gb > 0
+    error_message = "memory_minimum_gb must be greater than zero."
+  }
 }
 
 variable "memory_maximum_gb" {
   description = "Maximum dynamic memory in GB."
   type        = number
   default     = 16
+
+  validation {
+    condition     = var.memory_maximum_gb > 0
+    error_message = "memory_maximum_gb must be greater than zero."
+  }
+}
+
+variable "dynamic_memory_enabled" {
+  description = "Whether Hyper-V dynamic memory is enabled for the VM."
+  type        = bool
+  default     = true
 }
 
 variable "disk_size_gb" {
